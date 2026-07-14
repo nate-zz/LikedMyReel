@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LIKED MY REEL — fake flex generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+  rel="stylesheet"
+/>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<svg class="bg-heart" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M12 21s-7.5-4.9-10-9.2C.4 8.9 1.7 5 5.3 4.3 7.6 3.8 9.8 5 12 7.6 14.2 5 16.4 3.8 18.7 4.3c3.6.7 4.9 4.6 3.3 7.5C19.5 16.1 12 21 12 21Z"/>
+</svg>
+
+<header class="masthead">
+  <h1 class="wordmark">
+    <span class="w-line">LIKED<span class="w-heart">
+      <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.9-10-9.2C.4 8.9 1.7 5 5.3 4.3 7.6 3.8 9.8 5 12 7.6 14.2 5 16.4 3.8 18.7 4.3c3.6.7 4.9 4.6 3.3 7.5C19.5 16.1 12 21 12 21Z"/></svg>
+    </span></span>
+    <span class="w-line w-sub">MY&nbsp;REEL</span>
+  </h1>
+  <p class="tagline">The fake flex generator. Burn a "liked your reel" notification into any video.</p>
+</header>
+
+<main class="workbench">
+  <section class="controls">
+
+    <div class="step" id="step-upload" style="--i:0">
+      <div class="step-head"><span class="step-num">01</span><h2>Drop the footage</h2></div>
+      <label class="dropzone" id="dropzone" for="video-input">
+        <svg viewBox="0 0 24 24" class="dz-icon"><path d="M12 16V4m0 0 4 4m-4-4L8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span class="dz-label">Drag a video here <em>or click to browse</em></span>
+        <span class="dz-meta" id="dz-meta">mp4 · mov · webm</span>
+      </label>
+      <input type="file" id="video-input" accept="video/*" hidden />
+    </div>
+
+    <div class="step" id="step-handles" style="--i:1">
+      <div class="step-head"><span class="step-num">02</span><h2>Who "liked" it</h2></div>
+      <form class="handle-form" id="handle-form">
+        <span class="at">@</span>
+        <input type="text" id="handle-input" placeholder="cristiano" autocomplete="off" spellcheck="false" maxlength="30" />
+        <button type="submit" class="add-btn" aria-label="Add handle">+</button>
+      </form>
+      <div class="chips" id="chips"></div>
+      <p class="hint">Profile photos are fetched automatically. If one can't be found, click the chip to upload a photo yourself.</p>
+    </div>
+
+    <div class="step" id="step-placement" style="--i:2">
+      <div class="step-head"><span class="step-num">03</span><h2>Placement &amp; timing</h2></div>
+
+      <div class="style-pick" id="style-pick" role="radiogroup" aria-label="Overlay style">
+        <button data-style="floating" class="active">Floating hearts</button>
+        <button data-style="pill">Notification</button>
+      </div>
+
+      <div class="placement-row">
+        <div class="corner-pick" id="corner-pick" role="radiogroup" aria-label="Corner">
+          <button data-corner="tl" aria-label="Top left"></button>
+          <button data-corner="tr" aria-label="Top right"></button>
+          <button data-corner="bl" class="active" aria-label="Bottom left"></button>
+          <button data-corner="br" aria-label="Bottom right"></button>
+          <span class="corner-phone"></span>
+        </div>
+
+        <div class="sliders">
+          <label class="slider">
+            <span class="s-label">Size <b id="scale-val">1.0×</b></span>
+            <input type="range" id="scale" min="0.7" max="1.5" step="0.05" value="1" />
+          </label>
+          <label class="slider">
+            <span class="s-label">Appears at <b id="start-val">0.5s</b></span>
+            <input type="range" id="start" min="0" max="10" step="0.1" value="0.5" />
+          </label>
+          <label class="slider">
+            <span class="s-label">Stays for <b id="dur-val">4.0s</b></span>
+            <input type="range" id="duration" min="1" max="20" step="0.5" value="4" />
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" id="step-render" style="--i:3">
+      <div class="step-head"><span class="step-num">04</span><h2>Render</h2></div>
+      <button class="render-btn" id="render-btn" disabled>
+        <span class="rb-label">Burn it in</span>
+        <span class="rb-sub" id="rb-sub">add a video &amp; a handle first</span>
+      </button>
+      <div class="result" id="result" hidden>
+        <video id="result-video" controls playsinline></video>
+        <a class="download-btn" id="download-link" download>Download MP4</a>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="stage-wrap" style="--i:1.5">
+    <div class="phone" id="phone">
+      <div class="stage-empty" id="stage-empty">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.9-10-9.2C.4 8.9 1.7 5 5.3 4.3 7.6 3.8 9.8 5 12 7.6 14.2 5 16.4 3.8 18.7 4.3c3.6.7 4.9 4.6 3.3 7.5C19.5 16.1 12 21 12 21Z"/></svg>
+        <p>your reel<br/>previews here</p>
+      </div>
+      <video id="preview-video" playsinline muted loop hidden></video>
+      <canvas id="overlay-canvas"></canvas>
+    </div>
+    <p class="stage-note">Preview is drawn in real video pixels — what you see is exactly what renders.</p>
+  </section>
+</main>
+
+<footer class="colophon">
+  For parody &amp; memes among friends. Real people didn't really like your reel — don't pass it off as if they did.
+</footer>
+
+<input type="file" id="chip-avatar-input" accept="image/*" hidden />
+<script src="app.js"></script>
+</body>
+</html>
